@@ -141,16 +141,15 @@
 		},
 
 		move: function(from, towards, distance){
-			var sign = (from.x > towards.x) ? -1 :
-				from.x < towards.x ? 1 : 
-				from.y > towards.y ? -1 : 1; // The special case when from.x == towards.x
+			var signX = from.x > towards.x ? -1 : 1;
+			var signY = from.y > towards.y ? -1 : 1;
 
 			var theta = Math.atan(Math.abs(this.p1.y - this.p2.y) / Math.abs(this.p1.x - this.p2.x));
 			var dy = distance * Math.sin(theta);
 			var dx = distance * Math.cos(theta);
 			return new SVG.math.Point(
-				from.x + sign * dx, 
-				from.y + sign * dy
+				from.x + signX * dx,
+				from.y + signY * dy
 			);
 		},
 
