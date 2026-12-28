@@ -141,6 +141,16 @@ describe('SVG.math.Line', function() {
 	});
 
 	describe("SVG.math.Line.move", function() {
+		it('moves along a negative slope in both directions', function(){
+			var l = new SVG.math.Line(new SVG.math.Point(0, 0), new SVG.math.Point(3, -4));
+			var forward = l.move(l.p1, l.p2, 2.5);
+			var backward = l.move(l.p2, l.p1, 2.5);
+			expect(forward.x).toBeNearTo(1.5, 0.00001);
+			expect(forward.y).toBeNearTo(-2, 0.00001);
+			expect(backward.x).toBeNearTo(1.5, 0.00001);
+			expect(backward.y).toBeNearTo(-2, 0.00001);
+		});
+
 		it('Normal line', function(){
 			var point = line.move(line.p1, line.p2, 28.2842712475);
 			
